@@ -52,6 +52,6 @@ shape = SubResource("WorldBoundaryShape2D_8l2hk")
 position = Vector2(235, 261)
 
 [node name="Wolf" parent="." unique_id=2090824658 instance=ExtResource("2_0wfyh")]
-position = Vector2(511, 273)
+position = Vector2(561, 251)
 
 [connection signal="area_shape_entered" from="walls/Area2D" to="walls/Area2D" method="_on_area_shape_entered"]

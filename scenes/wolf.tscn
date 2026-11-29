@@ -1,3 +1,59 @@
 [gd_scene format=3 uid="uid://b81jq4d0n3bew"]
 
-[node name="Wolf" type="Node2D" unique_id=2090824658]
+[ext_resource type="Script" uid="uid://3w15idmswjqt" path="res://scripts/wolf.gd" id="1_3a5b2"]
+[ext_resource type="Texture2D" uid="uid://dsa4vs3f8g6d4" path="res://icon.svg" id="2_aexq3"]
+[ext_resource type="Script" uid="uid://cs8woqqe42swv" path="res://scripts/ray_cast_2d.gd" id="3_l0rve"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cqrfi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_aexq3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cqrfi"]
+size = Vector2(90, 90)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cqrfi"]
+radius = 406.00122
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rid7q"]
+radius = 144.28098
+
+[node name="Wolf" type="CharacterBody2D" unique_id=499463833]
+script = ExtResource("1_3a5b2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1314173739]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_cqrfi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=236648172]
+shape = SubResource("RectangleShape2D_cqrfi")
+
+[node name="chase" type="Area2D" parent="." unique_id=986324741]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chase" unique_id=775791485]
+shape = SubResource("CircleShape2D_cqrfi")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1391455385]
+target_position = Vector2(0, 359)
+script = ExtResource("3_l0rve")
+
+[node name="attack" type="Area2D" parent="." unique_id=211329438]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=2028603370]
+shape = SubResource("CircleShape2D_rid7q")
+
+[node name="normaltimer" type="Timer" parent="." unique_id=352600121]
+wait_time = 2.0
+autostart = true
+
+[connection signal="body_entered" from="chase" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="chase" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="attack" to="." method="_on_attack_body_entered"]
+[connection signal="body_exited" from="attack" to="." method="_on_attack_body_exited"]
+[connection signal="timeout" from="normaltimer" to="." method="_on_normaltimer_timeout"]

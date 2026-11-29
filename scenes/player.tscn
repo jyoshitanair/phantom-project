@@ -26,3 +26,5 @@ sprite_frames = SubResource("SpriteFrames_cqrfi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1975720705]
 shape = SubResource("RectangleShape2D_rid7q")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1523841736]

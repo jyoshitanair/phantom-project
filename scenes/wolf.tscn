@@ -24,7 +24,10 @@ radius = 406.00122
 [sub_resource type="CircleShape2D" id="CircleShape2D_rid7q"]
 radius = 144.28098
 
-[node name="Wolf" type="CharacterBody2D" unique_id=499463833]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rid7q"]
+size = Vector2(149, 146)
+
+[node name="Wolf" type="CharacterBody2D" unique_id=499463833 groups=["wolf"]]
 script = ExtResource("1_3a5b2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1314173739]
@@ -51,6 +54,12 @@ shape = SubResource("CircleShape2D_rid7q")
 [node name="normaltimer" type="Timer" parent="." unique_id=352600121]
 wait_time = 2.0
 autostart = true
+
+[node name="overshot" type="Area2D" parent="." unique_id=1378869491 groups=["wolf_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="overshot" unique_id=2016085957]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_rid7q")
 
 [connection signal="body_entered" from="chase" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="chase" to="." method="_on_area_2d_body_exited"]

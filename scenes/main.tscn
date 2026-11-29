@@ -1,11 +1,57 @@
 [gd_scene format=3 uid="uid://bor0j4u1t71a"]
 
 [ext_resource type="PackedScene" uid="uid://dx67g1gnlkc56" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://7un21gkk5de1" path="res://scripts/wall.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://b81jq4d0n3bew" path="res://scenes/wolf.tscn" id="2_0wfyh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_cqrfi"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rid7q"]
+distance = -649.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pom5n"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8l2hk"]
+normal = Vector2(-1, 0)
+distance = -1152.8208
 
 [node name="Main" type="Node2D" unique_id=860724385]
 
+[node name="walls" type="StaticBody2D" parent="." unique_id=740114602]
+
+[node name="up" type="CollisionShape2D" parent="walls" unique_id=1028820340]
+shape = SubResource("WorldBoundaryShape2D_cqrfi")
+
+[node name="down" type="CollisionShape2D" parent="walls" unique_id=1277574448]
+shape = SubResource("WorldBoundaryShape2D_rid7q")
+
+[node name="left" type="CollisionShape2D" parent="walls" unique_id=1162944070]
+shape = SubResource("WorldBoundaryShape2D_pom5n")
+
+[node name="right" type="CollisionShape2D" parent="walls" unique_id=1405042312]
+shape = SubResource("WorldBoundaryShape2D_8l2hk")
+
+[node name="Area2D" type="Area2D" parent="walls" unique_id=298655946 groups=["walls_area"]]
+script = ExtResource("1_sugp2")
+
+[node name="up" type="CollisionShape2D" parent="walls/Area2D" unique_id=111577064]
+shape = SubResource("WorldBoundaryShape2D_cqrfi")
+
+[node name="down" type="CollisionShape2D" parent="walls/Area2D" unique_id=904754510]
+shape = SubResource("WorldBoundaryShape2D_rid7q")
+
+[node name="left" type="CollisionShape2D" parent="walls/Area2D" unique_id=1508472344]
+shape = SubResource("WorldBoundaryShape2D_pom5n")
+
+[node name="right" type="CollisionShape2D" parent="walls/Area2D" unique_id=1512324559]
+shape = SubResource("WorldBoundaryShape2D_8l2hk")
+
 [node name="Player" parent="." unique_id=160127853 instance=ExtResource("1_o5qli")]
+position = Vector2(235, 261)
 
 [node name="Wolf" parent="." unique_id=2090824658 instance=ExtResource("2_0wfyh")]
 position = Vector2(511, 273)
+
+[connection signal="area_shape_entered" from="walls/Area2D" to="walls/Area2D" method="_on_area_shape_entered"]

@@ -1,20 +1,24 @@
 extends CharacterBody2D
 #wolves are agressive and chase after you 
 @onready var normaltimer: Timer = $normaltimer
-const SPEED = 100.0
+const SPEED = 170.0
 const JUMP_VELOCITY = -400.0
 var random_dir = Vector2.ZERO
 @onready var raycast: RayCast2D = $RayCast2D
 var state = "normal" #normal,chase,attack
 func _ready() -> void:
 	_on_normaltimer_timeout()
+	var walls = get_tree().get_first_node_in_group("walls_area")
+	print(walls)
+	walls.wolf_on_wall.connect(wall_hit)
 func _physics_process(delta: float) -> void:
 	match state: 
 		"normal":
-			#moves in a random direction every 10 seconds
+			#moves in a random direction every 2 seconds
 			velocity = random_dir* SPEED
 			pass
 		"chase": 
+			#
 			pass 
 		"attack": 
 			pass 
@@ -40,3 +44,9 @@ func _on_attack_body_exited(body: Node2D) -> void:
 
 func _on_normaltimer_timeout() -> void:
 	random_dir = Vector2(randi_range(-1,0),randi_range(-1,0))
+func wall_hit(dir) -> void: 
+	print("wall_hit")
+	if state == "normal": 
+		random_dir.x *= -1 if dir.x != 0 else 1
+		random_dir.y *= -1 if dir.y != 0 else 1
+		
